@@ -1,0 +1,96 @@
+
+$principal: #5146d8;
+$fondo: #f4f5fa;
+$radio: 12px;
+
+$colores: (
+    principal: $principal,
+    fondo: $fondo
+);
+
+@mixin tarjeta {
+    border: none;
+    border-radius: $radio;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+}
+
+body {
+    background-color: map-get($colores, fondo);
+}
+
+// Sidebar
+.sidebar {
+    width: 270px;
+    background-color: white;
+
+    .nav-link {
+        color: #555;
+        border-radius: 8px;
+
+        &:hover,
+        &.active {
+            color: $principal;
+            background-color: rgba($principal, 0.12);
+        }
+    }
+}
+
+// Tarjetas
+.stat-card,
+.project-card {
+    @include tarjeta;
+}
+
+.project-card {
+    animation: aparecer 0.6s ease both;
+}
+
+// Avatares
+.avatars {
+    display: flex;
+
+    span {
+        width: 32px;
+        height: 32px;
+        margin-right: -5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: $principal;
+        color: white;
+        font-size: 11px;
+        border: 2px solid white;
+    }
+}
+
+// Animación
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.project-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.project-card:nth-child(3) {
+    animation-delay: 0.3s;
+}

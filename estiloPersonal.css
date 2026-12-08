@@ -1,0 +1,72 @@
+body {
+  background-color: #f4f5fa;
+}
+
+.sidebar {
+  width: 270px;
+  background-color: white;
+}
+.sidebar .nav-link {
+  color: #555;
+  border-radius: 8px;
+}
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+  color: #5146d8;
+  background-color: rgba(81, 70, 216, 0.12);
+}
+
+.stat-card,
+.project-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.stat-card:hover,
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.project-card {
+  animation: aparecer 0.6s ease both;
+}
+
+.avatars {
+  display: flex;
+}
+.avatars span {
+  width: 32px;
+  height: 32px;
+  margin-right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #5146d8;
+  color: white;
+  font-size: 11px;
+  border: 2px solid white;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.project-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.project-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.project-card:nth-child(3) {
+  animation-delay: 0.3s;
+}/*# sourceMappingURL=estiloPersonal.css.map */
